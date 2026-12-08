@@ -6,35 +6,14 @@
 <title>Reelownia</title>
 <meta name="claude:search" content="Jednostronicowa strona usługi rolek pionowych w abonamencie dla firm, w ciemnym kinowym stylu. Na górze przesuwająca się taśma pionowych filmów i duży nagłówek, czerwony pasek z hasłami, potem trzy pakiety Start, Pro i Premium z przykładami 9:16 i cenami, kroki współpracy i prośba o podgląd. Przypomina stronę studia wideo lub portfolio motion designera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <style>
 /* VOICE occasion: a bold video studio at night, cinema not office
    IDEA a projection room: reels run on a moving film belt behind big type
    PICTURE full-screen belt of real 9:16 reels drifting sideways, dimmed under the headline
    COLOUR near-black ground, warm white ink, signal red #ff3b30, one deep red field
-   TYPE Syne 800 display + Inter text
+   TYPE Inter Tight 800 display + Inter text
    LAYOUT hero = belt full-bleed + headline bottom-left; tiers as wide cards with reels inside; phone stacks */
-:root{color-scheme:dark;--bg:#0b0b0d;--ink:#f4f1ec;--mut:#9b978f;--red:#ff3b30;--deep:#1a0806;--card:#141417;--line:#26262b}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:Syne,Inter,sans-serif;font-weight:800;line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,8.4vw,128px)}
-h2{font-size:clamp(34px,5vw,72px)}
-h3{font-size:clamp(24px,2.4vw,32px)}
-p{margin:0}
-.pad{padding-inline:max(5vw,16px)}
-.wrap{max-width:1320px;margin:0 auto}
-nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#0b0b0dcc,#0b0b0d00)}
-.logo{font-family:Syne,sans-serif;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
-.logo i{font-style:normal;color:var(--red)}
-.links{display:flex;gap:24px;font-weight:500}
-.links a{text-decoration:none;opacity:.85}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.line{background:transparent;border:1.5px solid var(--ink)}
-a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .hero{position:relative;min-height:min(100svh,980px);display:grid;align-items:end;overflow:hidden}
 .belt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.55}
 .row{display:flex;gap:16px;width:max-content;animation:run 60s linear infinite}
@@ -48,13 +27,13 @@ a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .hero h1 span{color:var(--red)}
 .ph{aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;flex:none;position:relative}
 .ph video,.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.tape{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-family:Syne,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,32px);padding:14px 0}
+.tape{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;font-family:var(--font-head);font-weight:800;font-size:clamp(20px,2.4vw,32px);padding:14px 0}
 .tape div{display:inline-flex;gap:40px;animation:run 30s linear infinite;padding-left:40px}
 .tape span::after{content:"✦";margin-left:40px;font-size:.6em;vertical-align:middle}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .nums div{padding:40px max(2vw,16px);border-right:1px solid var(--line)}
 .nums div:last-child{border-right:0}
-.nums b{display:block;font-family:Syne,sans-serif;font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.03em}
+.nums b{display:block;font-family:var(--font-head);font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.03em}
 .nums span{color:var(--mut)}
 section{padding-block:clamp(56px,8vw,120px)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -63,7 +42,7 @@ section{padding-block:clamp(56px,8vw,120px)}
 .tier .name{display:flex;align-items:center;gap:12px;color:var(--mut);font-weight:700}
 .tier .name em{font-style:normal;background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 14px}
 .tier h3{margin:16px 0}
-.price{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(40px,4.4vw,64px);letter-spacing:-.03em;line-height:1;white-space:nowrap;margin:24px 0 8px}
+.price{font-family:var(--font-head);font-weight:800;font-size:clamp(40px,4.4vw,64px);letter-spacing:-.03em;line-height:1;white-space:nowrap;margin:24px 0 8px}
 .price small{font-family:Inter,sans-serif;font-size:16px;font-weight:500;color:var(--mut);letter-spacing:0}
 .tier ul{list-style:none;margin:0;padding:0;color:#cfcac2}
 .tier li{padding:10px 0;border-top:1px solid var(--line)}
@@ -75,7 +54,7 @@ section{padding-block:clamp(56px,8vw,120px)}
 .tier.prem .name em{background:var(--red);color:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
 .steps div{border-top:2px solid var(--red);padding-top:20px}
-.steps div::before{counter-increment:s;content:counter(s);font-family:Syne,sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--red);display:block;margin-bottom:12px}
+.steps div::before{counter-increment:s;content:counter(s);font-family:var(--font-head);font-weight:800;font-size:56px;line-height:1;color:var(--red);display:block;margin-bottom:12px}
 .steps b{display:block;font-size:19px;margin-bottom:6px}
 .steps p{color:var(--mut)}
 .free{background:var(--red);color:#fff;border-radius:36px;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
@@ -83,12 +62,12 @@ section{padding-block:clamp(56px,8vw,120px)}
 .free .btn{background:#fff;color:#111}
 .free .mail{margin-top:14px;font-weight:700}
 .faq details{border-top:1px solid var(--line);padding:22px 0}
-.faq summary{font-family:Syne,sans-serif;font-weight:700;font-size:clamp(19px,2vw,24px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary{font-family:var(--font-head);font-weight:700;font-size:clamp(19px,2vw,24px);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::after{content:"+";color:var(--red)}
 .faq details[open] summary::after{content:"−"}
 .faq p{color:var(--mut);margin-top:12px;max-width:48em}
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.big{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(64px,17vw,260px);line-height:.8;letter-spacing:-.05em;color:#1b1b1f;text-align:center;padding-top:40px;user-select:none}
+
+.big{font-family:var(--font-head);font-weight:800;font-size:clamp(64px,17vw,260px);line-height:1.0;letter-spacing:-.05em;color:#1b1b1f;text-align:center;padding-top:40px;user-select:none}
 .free{align-items:start}
 .quiz{background:#fff;color:#111;border-radius:24px;padding:clamp(18px,2.4vw,28px);display:grid;gap:16px}
 .quiz fieldset{border:0;margin:0;padding:0}
@@ -102,7 +81,7 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);disp
 .drop input{font-size:14px;margin-top:6px}
 .fld{display:grid;gap:6px;font-weight:700}
 .fld input{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border:1.5px solid #d6d2cc;border-radius:12px;color:#111;background:#fff}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
 .quiz .btn{background:var(--red);color:#fff;justify-content:center;border:0;cursor:pointer}
 .quiz .btn[disabled]{opacity:.6;cursor:wait}
 .qmsg{font-weight:700;min-height:1.5em;margin:0}
@@ -112,10 +91,12 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);disp
 @media(prefers-reduced-motion:reduce){.row,.tape div{animation:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="funnel.css">
-</head>
-<body>
-<nav><a class="logo" href="#top">reel<i>ownia</i></a><div class="links"><a href="#pakiety">Pakiety</a><a href="#jak">Jak to działa</a><a href="#faq">Pytania</a></div><a class="btn" href="#podglad">Darmowy podgląd</a></nav>
+<link rel="stylesheet" href="assets/seasonal.css?v=4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"></head>
+<body class="home">
+<nav class="site-nav"><a class="logo" href="#top">reel<i>ownia</i></a><a class="campaign-link" data-seasonal-link href="/mikolaj/" hidden><img src="/mikolaj/img/hero-mobile-v2.webp" alt="" width="28" height="28">Wideo od Mikołaja <b>49 zł</b></a><div class="links"><a href="#pakiety">Pakiety</a><a href="#jak">Jak to działa</a><a href="#faq">Pytania</a></div><a class="btn" href="#podglad">Darmowy podgląd</a></nav>
 
+<a class="xmas-float" data-seasonal-link href="/mikolaj/" hidden><img src="/mikolaj/img/hero-mobile-v2.webp" alt="" width="52" height="52"><span><small>🎄 Na święta</small>Wideo od Mikołaja z imieniem dziecka</span><em>Zamów · 49 zł</em></a>
 <header class="hero pad" id="top">
   <div class="belt" aria-hidden="true"><div class="row a" id="ra"></div><div class="row b" id="rb"></div></div>
   <div class="wrap txt">
@@ -220,6 +201,10 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);disp
 <div class="mobile-cta" id="mobile-cta"><button class="btn" data-open-quiz>Sprawdź darmowy podgląd</button></div>
 <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-title"><button class="quiet" id="close-exit">Zamknij</button><h2 id="exit-title">Zanim wyjdziesz: sprawdź, czy kwalifikujesz się na darmowy podgląd</h2><button class="btn" data-open-quiz>Sprawdź kwalifikację</button></dialog>
 <!-- Meta Pixel: miejsce na zatwierdzony snippet i ID. Bez ID nie ładujemy trackera. -->
+<script src="mikolaj/config.js"></script>
+<script src="assets/popup-session.js"></script>
 <script src="funnel.js"></script>
+<dialog id="seasonal-dialog" class="seasonal-dialog" aria-labelledby="seasonal-title"><button type="button" class="seasonal-close" aria-label="Zamknij ofertę Mikołaja">×</button><div class="seasonal-content"><div class="seasonal-media"><picture id="seasonal-picture"><source srcset="/mikolaj/img/hero-desktop-v2.webp" type="image/webp"><img src="/mikolaj/img/hero-desktop-v2.jpg" width="1600" height="900" alt="Uśmiechnięty Mikołaj z telefonem przy choince" loading="lazy"></picture><video id="seasonal-video" muted loop playsinline autoplay preload="metadata" hidden aria-label="Przykładowy film z Mikołajem"></video></div><div class="seasonal-copy"><h2 id="seasonal-title">Mikołaj zajrzy pod Waszą choinkę.</h2><p>Pod Waszą choinką, z imieniem Twojego dziecka. Film 10 s na telefon.</p><p class="seasonal-price" data-campaign-price></p><p class="seasonal-deadline" data-campaign-deadline></p><a class="btn seasonal-cta" data-campaign-cta href="/mikolaj/">Zamów dla dziecka</a><a class="seasonal-example" id="seasonal-example" href="/mikolaj/#przyklad" hidden>Zobacz przykład</a></div></div></dialog>
+<script src="assets/seasonal.js"></script>
 </body>
 </html>
