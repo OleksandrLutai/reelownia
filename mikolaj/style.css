@@ -30,3 +30,6 @@
 [data-page-language]::before{content:'';width:20px;height:14px;border-radius:3px;flex:none;box-shadow:0 0 0 1px #ffffff33}
 [data-page-language="pl"]::before{background:linear-gradient(#fff 50%,#dc143c 50%)}
 [data-page-language="uk"]::before{background:linear-gradient(#0057b7 50%,#ffd700 50%)}
+
+.field-error{color:#ff8a80;font-weight:600;font-size:15px;line-height:1.45;margin:6px 0 4px}
+#name[aria-invalid=true],#vocative[aria-invalid=true]{border-color:#ff3b30;box-shadow:0 0 0 2px #ff3b3055}

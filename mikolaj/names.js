@@ -2,7 +2,7 @@
 // Suggestions only. A parent always reviews and confirms the spoken form.
 window.MikolajNames = (() => {
  const dictionaries={},stresses={};
- const valid=(value,language)=>language==='ua'?/^[А-Яа-яІіЇїЄєҐґ]{1,20}$/u.test(value):/^[A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż]{1,20}$/u.test(value);
+ const valid=(value,language)=>language==='ua'?(String(value).length<=20&&/^[А-Яа-яІіЇїЄєҐґ]+(?:['’ʼ][А-Яа-яІіЇїЄєҐґ]+)?$/u.test(value)):/^[A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż]{1,20}$/u.test(value);
  const normalize=value=>String(value||'').trim().normalize('NFC');
  const validStress=(marked,plain)=>typeof marked==='string'&&marked.replace(/́/g,'')===plain&&(marked.match(/́/g)||[]).length===1&&/[АЕЄИІЇОУЮЯаеєиіїоуюя]́/u.test(marked);
  async function load(language){if(dictionaries[language])return dictionaries[language];const r=await fetch(language==='ua'?'klychnyi.json?v=ua-stress-20261208':'wolacz.json');if(!r.ok)throw Error('dictionary');const source=await r.json();const dict={},marks={};for(const [k,entry] of Object.entries(source)){const value=typeof entry==='string'?entry:entry?.vocative;if(!valid(k,language)||!valid(value,language))continue;dict[k.toLocaleLowerCase(language==='ua'?'uk':'pl')]=value;if(language==='ua'&&validStress(entry?.stressed,value))marks[value]=entry.stressed;}dictionaries[language]=dict;stresses[language]=marks;return dict;}
