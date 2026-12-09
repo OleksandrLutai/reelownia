@@ -43,3 +43,5 @@
 .rw-form .promo-input-row .promo-apply{width:auto}.demo-stage #demo{background:var(--bg) url("video/Zosia.webp") center/cover no-repeat}
 
 .examples-gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}@media(min-width:701px) and (max-width:1100px){.examples-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.consents{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;display:grid;gap:8px}.consents .check:not(.check-all) span,.consents .note{font-size:.78rem;line-height:1.4;opacity:.8}.consents .check:not(.check-all){margin:0}.consents .note{margin:0}
